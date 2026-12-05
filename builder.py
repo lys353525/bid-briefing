@@ -60,12 +60,14 @@ GOOGLE_SITE_VERIFICATION = os.environ.get(
 GA_MEASUREMENT_ID = os.environ.get("PSEO_GA_ID", "G-QCGG6NJ6RD")
 
 # 네이버 서치어드바이저 소유확인 토큰 (쉼표로 여러 개 가능).
-#   앞의 값은 lys353525.github.io 등록 때 받은 토큰이고,
-#   커스텀 도메인(g2bbriefing.kr)을 새로 등록하면 그때 받은 토큰을 여기에 추가한다.
+#   1) 0cf1e5c1… : lys353525.github.io 등록 때 받은 토큰
+#   2) 3f091c1d… : 커스텀 도메인 g2bbriefing.kr 등록 때 받은 토큰 (2026-12-05)
+#   .env 는 gitignore 대상이라 환경이 새로 만들어져도 유지되도록 여기 기본값에 둔다.
 NAVER_SITE_VERIFICATIONS = [
     v.strip() for v in os.environ.get(
         "PSEO_NAVER_VERIFICATION",
-        "0cf1e5c1dc15b03c73c6ce85bd37d8e81e3bb8e0").split(",") if v.strip()
+        "0cf1e5c1dc15b03c73c6ce85bd37d8e81e3bb8e0,"
+        "3f091c1d3a1db9332cd28a24774b94c1e508b6ba").split(",") if v.strip()
 ]
 NAVER_META = "".join(
     f'<meta name="naver-site-verification" content="{html.escape(v, quote=True)}">\n'
