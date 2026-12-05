@@ -40,6 +40,7 @@ from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
 from typing import Optional
+from urllib.parse import urlparse
 
 import calcpage
 import searchpage
@@ -1348,6 +1349,16 @@ def write_robots(site_dir: Path, site_url: str) -> None:
         encoding="utf-8")
 
 
+def write_cname(site_dir: Path, site_url: str) -> str | None:
+    """커스텀 도메인이면 CNAME 파일을 만든다(GitHub Pages가 이 파일로 도메인을 인식).
+    github.io / pages.dev 처럼 기본 호스트를 쓰는 경우에는 만들지 않는다."""
+    host = urlparse(site_url).netloc.split(":")[0].strip().lower()
+    if (not host) or host.endswith("github.io") or host.endswith("pages.dev"):
+        return None
+    (site_dir / "CNAME").write_text(host + "\n", encoding="utf-8")
+    return host
+
+
 def write_404(site_dir: Path, site_url: str, built_at: str = "") -> None:
     head = head_html(title=f"페이지를 찾을 수 없습니다 — {SITE_NAME}",
                      description="요청한 페이지가 없습니다. 전국·지역별·분야별 입찰 동향 리포트로 이동하세요.",
@@ -1959,6 +1970,7 @@ def build(*, output_dir: Path | str | None = None, site_dir: Path | str | None =
     write_404(site_dir, site_url, built_at)
     sitemap_count = write_sitemap(site_dir, site_url, pages, built_at)
     write_robots(site_dir, site_url)
+    cname = write_cname(site_dir, site_url)
 
     sim = any(p.is_sim for p in pages)
     info = {
@@ -1970,6 +1982,7 @@ def build(*, output_dir: Path | str | None = None, site_dir: Path | str | None =
         "excluded_sim": len(dropped),
         "data_mode": "sim" if sim else "live",
         "sitemap_urls": sitemap_count,
+        "cname": cname,
         "output_dir": str(output_dir),
         "site_dir": str(site_dir),
         "problems": problems,
