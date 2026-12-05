@@ -30,6 +30,7 @@
 from __future__ import annotations
 
 import argparse
+import email.utils
 import html
 import json
 import os
@@ -57,6 +58,18 @@ BUILD_MARKER = ".pseo-site"
 GOOGLE_SITE_VERIFICATION = os.environ.get(
     "PSEO_GSC_VERIFICATION", "7C0MgbH_cVhMlOo1iZmqfOOvE4cN2hqTyoHaV2kJU3c")
 GA_MEASUREMENT_ID = os.environ.get("PSEO_GA_ID", "G-QCGG6NJ6RD")
+
+# 네이버 서치어드바이저 소유확인 토큰 (쉼표로 여러 개 가능).
+#   앞의 값은 lys353525.github.io 등록 때 받은 토큰이고,
+#   커스텀 도메인(g2bbriefing.kr)을 새로 등록하면 그때 받은 토큰을 여기에 추가한다.
+NAVER_SITE_VERIFICATIONS = [
+    v.strip() for v in os.environ.get(
+        "PSEO_NAVER_VERIFICATION",
+        "0cf1e5c1dc15b03c73c6ce85bd37d8e81e3bb8e0").split(",") if v.strip()
+]
+NAVER_META = "".join(
+    f'<meta name="naver-site-verification" content="{html.escape(v, quote=True)}">\n'
+    for v in NAVER_SITE_VERIFICATIONS)
 
 
 # ==========================================================================
@@ -511,13 +524,16 @@ def brand_mark(size: int = 34) -> str:
 def head_html(*, title: str, description: str, canonical: str, root: str,
               is_article: bool = False, extra: str = "", ld: str = "") -> str:
     og_type = "article" if is_article else "website"
+    parsed = urlparse(canonical)
+    feed_url = (f"{parsed.scheme}://{parsed.netloc}/feed.xml" if parsed.scheme
+                else f"{SITE_URL}/feed.xml")
     return f"""<!doctype html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="naver-site-verification" content="0cf1e5c1dc15b03c73c6ce85bd37d8e81e3bb8e0">
-<meta name="google-site-verification" content="{GOOGLE_SITE_VERIFICATION}">
+{NAVER_META}<meta name="google-site-verification" content="{GOOGLE_SITE_VERIFICATION}">
+<link rel="alternate" type="application/rss+xml" title="{esc(SITE_NAME)} RSS" href="{esc(feed_url)}">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(description)}">
 <link rel="canonical" href="{esc(canonical)}">
@@ -1349,6 +1365,71 @@ def write_robots(site_dir: Path, site_url: str) -> None:
         encoding="utf-8")
 
 
+def feed_body(page: Page, site_url: str) -> str:
+    """RSS item 본문(HTML). 상세 페이지와 같은 블록 렌더러를 쓰되, 내부 링크는 절대 URL로."""
+    lead = ""
+    parts: list[str] = []
+    for kind, val in page.blocks:
+        if kind == "quote" and not lead:
+            lead = str(val)
+            continue
+        if kind == "h2":
+            parts.append(f"<h2>{inline(str(val))}</h2>")
+            continue
+        parts.append(render_block(kind, val, None))  # page=None → /bids/ 링크 유지
+    body = (f'<p class="lead">{inline(lead)}</p>' if lead else "") + "".join(parts)
+    # 피드 리더가 어디서 읽든 풀리도록 사이트 내부 링크를 절대 URL로 바꾼다.
+    body = body.replace('href="/bids/', f'href="{site_url}/bids/')
+    body = body.replace('href="index.html', f'href="{site_url}/')
+    return body
+
+
+def write_feed(site_dir: Path, site_url: str, pages: list[Page], built_at: str,
+               limit: int = 20) -> int:
+    """네이버 서치어드바이저 'RSS 제출'용 RSS 2.0 피드(site/feed.xml)를 만든다.
+
+    조건(네이버 가이드): item 1개 이상, 모든 URL이 소유확인한 도메인과 동일, 본문 전체 포함.
+    """
+    scope_rank = {"national": 0, "top": 1, "region": 2, "field": 3}
+    cand = [p for p in pages if p.scope in scope_rank]
+    cand.sort(key=lambda p: (p.updated or p.pub or "",
+                             -scope_rank.get(p.scope, 9)), reverse=True)
+    items: list[str] = []
+    for page in cand[:limit]:
+        link = f"{site_url}/bids/{page.slug}.html"
+        stamp = page.pub or page.updated or built_at
+        try:
+            dt = datetime.fromisoformat(str(stamp).replace("Z", "+00:00"))
+            if dt.tzinfo is None:
+                dt = dt.replace(tzinfo=KST)
+            pub = email.utils.format_datetime(dt.astimezone(KST))
+        except (TypeError, ValueError):
+            dt = datetime.fromisoformat(built_at)
+            pub = email.utils.format_datetime(dt)
+        body = feed_body(page, site_url).replace("]]>", "]]&gt;")
+        desc = esc(page.description).replace("]]>", "]]&gt;")
+        items.append(
+            "  <item>\n"
+            f"    <title>{esc(page.title)}</title>\n"
+            f"    <link>{esc(link)}</link>\n"
+            f"    <guid isPermaLink=\"true\">{esc(link)}</guid>\n"
+            f"    <pubDate>{pub}</pubDate>\n"
+            f"    <description><![CDATA[{desc}]]></description>\n"
+            f"    <content:encoded><![CDATA[{body}]]></content:encoded>\n"
+            "  </item>")
+    xml = ('<?xml version="1.0" encoding="UTF-8"?>\n'
+           '<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/">\n'
+           "<channel>\n"
+           f"  <title>{esc(SITE_NAME)}</title>\n"
+           f"  <link>{esc(site_url)}/</link>\n"
+           f"  <description>{esc('나라장터 입찰공고 주간 동향 리포트 — 전국·지역별·분야별 집계와 마감 임박 공고')}</description>\n"
+           "  <language>ko</language>\n"
+           f"  <lastBuildDate>{email.utils.format_datetime(datetime.fromisoformat(built_at))}</lastBuildDate>\n"
+           + "\n".join(items) + "\n</channel>\n</rss>\n")
+    (site_dir / "feed.xml").write_text(xml, encoding="utf-8")
+    return len(items)
+
+
 def write_cname(site_dir: Path, site_url: str) -> str | None:
     """커스텀 도메인이면 CNAME 파일을 만든다(GitHub Pages가 이 파일로 도메인을 인식).
     github.io / pages.dev 처럼 기본 호스트를 쓰는 경우에는 만들지 않는다."""
@@ -1970,6 +2051,11 @@ def build(*, output_dir: Path | str | None = None, site_dir: Path | str | None =
     write_404(site_dir, site_url, built_at)
     sitemap_count = write_sitemap(site_dir, site_url, pages, built_at)
     write_robots(site_dir, site_url)
+    try:
+        feed_count = write_feed(site_dir, site_url, pages, built_at)
+    except Exception as exc:  # noqa: BLE001 - 피드 실패가 전체 빌드를 막지 않게
+        log(f"RSS 피드 생성 실패: {exc}", "WARN")
+        feed_count = 0
     cname = write_cname(site_dir, site_url)
 
     sim = any(p.is_sim for p in pages)
@@ -1982,6 +2068,7 @@ def build(*, output_dir: Path | str | None = None, site_dir: Path | str | None =
         "excluded_sim": len(dropped),
         "data_mode": "sim" if sim else "live",
         "sitemap_urls": sitemap_count,
+        "feed_items": feed_count,
         "cname": cname,
         "output_dir": str(output_dir),
         "site_dir": str(site_dir),
