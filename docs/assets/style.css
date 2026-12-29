@@ -568,6 +568,8 @@ body.tool .section:first-of-type{padding-top:26px}
    색은 전부 CSS 변수를 쓰므로 다크 모드에서도 그대로 대응된다.
    ========================================================================== */
 .calc-panel[hidden],.a-panel[hidden],.eval-box[hidden],.preset-row[hidden]{display:none}
+/* 한글 제목이 단어 중간에서 줄바꿈되지 않게 */
+body.limit-tool .tool-head h1,body.limit-tool .section-head h2{word-break:keep-all}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
 .seg-btn{flex:1 1 auto;background:var(--surface-2);border:1px solid var(--line);border-radius:11px;
   padding:10px 12px;font-size:13.5px;font-weight:750;color:var(--ink-2);cursor:pointer;
