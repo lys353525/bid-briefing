@@ -271,7 +271,9 @@ def body_html(root: str = "../") -> str:
               <button type="button" class="chip-btn" data-sajung="100">100%</button>
               <button type="button" class="chip-btn" data-sajung="102">102%</button>
             </div>
-            <p class="hint">예가변동폭은 조달청 ±2%, 지방자치단체 ±3% 수준입니다. 추첨이라 확정값은 없습니다.</p>
+            <p class="hint">예가변동폭은 조달청 ±2%, 지방자치단체 ±3% 수준입니다. 추첨이라 확정값은 없습니다.
+            예비가격 15개 생성·4개 추첨 시뮬레이션은 <a href="{root}tools/bid-lower-limit.html">복수예가·낙찰하한가 계산기</a>에서
+            해볼 수 있습니다.</p>
           </div>
         </form>
 
@@ -395,6 +397,8 @@ def body_html(root: str = "../") -> str:
       </div>
 
       <div class="rel-grid">
+        <a class="rel-card" href="{root}tools/bid-lower-limit.html">복수예가·낙찰하한가 계산기 <i>→</i></a>
+        <a class="rel-card" href="{root}tools/bid-search.html">나라장터 입찰공고 검색 <i>→</i></a>
         <a class="rel-card" href="{root}index.html#highlight">이번 주 전국 입찰 동향 <i>→</i></a>
         <a class="rel-card" href="{root}index.html#regions">지역별 브리핑 <i>→</i></a>
         <a class="rel-card" href="{root}index.html#fields">분야별 브리핑 <i>→</i></a>

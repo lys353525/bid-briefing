@@ -465,6 +465,7 @@ def body_html(root: str = "../", notices: list[dict] | None = None,
         <a class="rel-card" href="{root}index.html#highlight">이번 주 전국 입찰 동향 <i>→</i></a>
         <a class="rel-card" href="{root}index.html#regions">지역별 브리핑 <i>→</i></a>
         <a class="rel-card" href="{root}{TOOL_PATH.replace('bid-search.html', 'bid-calculator.html')}">투찰금액·보증금 계산기 <i>→</i></a>
+        <a class="rel-card" href="{root}{TOOL_PATH.replace('bid-search.html', 'bid-lower-limit.html')}">복수예가·낙찰하한가 계산기 <i>→</i></a>
       </div>
     </div>
   </section>

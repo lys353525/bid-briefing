@@ -8,6 +8,7 @@
   site/index.html              메인(전국 하이라이트·TOP10·지역 그리드·분야 뱃지)
   site/bids/{slug}.html        상세 리포트(표·지표 카드·FAQ·출처·JSON-LD)
   site/tools/bid-calculator.html  투찰금액·낙찰하한율·보증금 계산기(calcpage.py)
+  site/tools/bid-lower-limit.html 복수예가·낙찰하한가 계산기(limitpage.py)
   site/tools/bid-search.html      입찰공고 검색 페이지(searchpage.py)
   site/tools/bid-search-data.js   검색용 공고 데이터(경량 JSON)
   site/assets/style.css        공통 스타일(외부 CDN 없음, 다크모드·모바일 대응)
@@ -44,6 +45,7 @@ from typing import Optional
 from urllib.parse import urlparse
 
 import calcpage
+import limitpage
 import searchpage
 from config import (
     BASE_DIR, KST, REGIONS, SITE_NAME, SITE_URL, SOURCE, log,
@@ -581,6 +583,7 @@ def site_header(root: str, active: str = "") -> str:
       <a href="{root}index.html#regions"{cls('region')}>지역별</a>
       <a href="{root}index.html#fields"{cls('field')}>분야별</a>
       <a href="{root}{calcpage.TOOL_PATH}"{cls('calc')}>입찰 계산기</a>
+      <a href="{root}{limitpage.TOOL_PATH}"{cls('lower')}>복수예가 계산기</a>
       <a href="{root}index.html#about">자동화</a>
     </nav>
   </div>
@@ -1195,6 +1198,7 @@ def index_body(pages: list[Page], site_url: str, built_at: str) -> str:
       <div class="hero-stats">{''.join(hero_stats)}</div>
       <div class="hero-actions">
         <a class="hero-cta" href="tools/bid-search.html">입찰공고 검색하기 <span aria-hidden="true">→</span></a>
+        <a class="hero-cta ghost" href="tools/bid-lower-limit.html">복수예가·낙찰하한가 계산기 <span aria-hidden="true">→</span></a>
         {hero_link}
       </div>
       {sim_note}
@@ -1293,6 +1297,31 @@ def index_body(pages: list[Page], site_url: str, built_at: str) -> str:
           </div>
         </div>
       </div>
+
+      <div class="tool-promo tool-promo-limit" style="margin-top:14px">
+        <div class="tool-promo-copy">
+          <p class="tool-promo-kicker">무료 도구</p>
+          <h2>복수예가·낙찰하한가 계산기</h2>
+          <p>기초금액을 넣으면 복수예비가격 15개 생성과 4개 추첨을 시뮬레이션해 예정가격(사정률)을
+          산출하고, 공사·용역·물품 낙찰하한율 프리셋과 A값(순공사원가) 공식으로 낙찰하한가를
+          계산합니다. 사정률 구간별 비교표 복사와 CSV 다운로드까지 한 화면에서.</p>
+          <ul class="tool-promo-list">
+            <li>±2%(조달청)·±3%(지방) 예비가격 15개 → 4개 추첨 → 사정률</li>
+            <li>낙찰하한율 프리셋(공사·용역·물품) + A값 반영 공식</li>
+            <li>사정률 -2%~+2% 구간별 낙찰하한가 표 · 표 복사 · CSV</li>
+          </ul>
+          <a class="tool-promo-cta" href="tools/bid-lower-limit.html">복수예가 계산기 열기 <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="tool-promo-visual" aria-hidden="true">
+          <div class="mini-calc">
+            <p class="mini-label">예정가격 (사정률 100.000%)</p>
+            <p class="mini-amount">100,000,000원</p>
+            <p class="mini-row"><span>A값</span><b>10,000,000원</b></p>
+            <p class="mini-row"><span>낙찰하한율</span><b>89.745%</b></p>
+            <p class="mini-result">낙찰하한가 <b>90,770,500원</b></p>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1344,6 +1373,9 @@ def write_sitemap(site_dir: Path, site_url: str, pages: list[Page], built_at: st
                  f"<priority>0.9</priority></url>")
     # 실무 도구(계산기)는 매일 갱신되는 데이터 페이지가 아니므로 priority만 높게 둔다.
     items.append(f"  <url><loc>{esc(site_url)}/{esc(calcpage.TOOL_PATH)}</loc>"
+                 f"<lastmod>{built_at[:10]}</lastmod><changefreq>monthly</changefreq>"
+                 f"<priority>0.9</priority></url>")
+    items.append(f"  <url><loc>{esc(site_url)}/{esc(limitpage.TOOL_PATH)}</loc>"
                  f"<lastmod>{built_at[:10]}</lastmod><changefreq>monthly</changefreq>"
                  f"<priority>0.9</priority></url>")
     for p in pages:
@@ -1487,6 +1519,30 @@ def write_calculator(site_dir: Path, site_url: str, built_at: str,
     return out
 
 
+def write_lower_limit(site_dir: Path, site_url: str, built_at: str,
+                      pages: int = 0, sim: bool = False) -> Path:
+    """복수예가·낙찰하한가 계산기(site/tools/bid-lower-limit.html)를 생성한다.
+
+    매일 파이프라인이 builder.build()를 다시 돌리기 때문에 수동 HTML이 아니라 이 함수로
+    만들어야 다음 06:00 무인 빌드에서도 페이지와 사이트맵 링크가 유지된다.
+    """
+    root = "../"
+    out = site_dir / limitpage.TOOL_PATH
+    out.parent.mkdir(parents=True, exist_ok=True)
+    head = head_html(title=limitpage.TOOL_TITLE, description=limitpage.TOOL_DESC,
+                     canonical=f"{site_url}/{limitpage.TOOL_PATH}", root=root,
+                     ld=limitpage.ld_json(site_url, built_at))
+    out.write_text(f"""{head}
+<body class="tool limit-tool">
+{site_header(root, 'lower')}
+{limitpage.body_html(root)}
+{site_footer(root, built_at, pages, sim)}
+</body>
+</html>
+""", encoding="utf-8")
+    return out
+
+
 def write_search(site_dir: Path, site_url: str, built_at: str,
                  pages: int = 0, sim: bool = False) -> Path:
     """실무자용 입찰공고 검색 페이지(site/tools/bid-search.html)와 데이터 파일을 만든다.
@@ -1531,8 +1587,9 @@ FAVICON = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="i
 def write_assets(site_dir: Path) -> None:
     assets = site_dir / "assets"
     assets.mkdir(parents=True, exist_ok=True)
-    (assets / "style.css").write_text(CSS + calcpage.CALC_CSS + searchpage.SEARCH_CSS,
-                                     encoding="utf-8")
+    (assets / "style.css").write_text(
+        CSS + calcpage.CALC_CSS + limitpage.LIMIT_CSS + searchpage.SEARCH_CSS,
+        encoding="utf-8")
     (assets / "favicon.svg").write_text(FAVICON, encoding="utf-8")
 
 
@@ -2048,6 +2105,8 @@ def build(*, output_dir: Path | str | None = None, site_dir: Path | str | None =
     (site_dir / "index.html").write_text(index_body(pages, site_url, built_at), encoding="utf-8")
     write_calculator(site_dir, site_url, built_at, pages=len(pages),
                      sim=any(p.is_sim for p in pages))
+    write_lower_limit(site_dir, site_url, built_at, pages=len(pages),
+                      sim=any(p.is_sim for p in pages))
     write_search(site_dir, site_url, built_at, pages=len(pages),
                  sim=any(p.is_sim for p in pages))
     write_404(site_dir, site_url, built_at)

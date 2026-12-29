@@ -26,6 +26,7 @@ import calculator
 import collector
 import db
 import formatter
+import limitpage
 import pipeline
 import quality_gate
 from config import KST, default_settings
@@ -430,7 +431,7 @@ class TestBuilder(unittest.TestCase):
                                  site_url="https://sample.test/", exclude_sim=False)
             site = tmp_dir / "site"
             self.assertEqual(info["pages"], 2)
-            self.assertEqual(info["sitemap_urls"], 3, "메인 + 상세 2장")
+            self.assertEqual(info["sitemap_urls"], 6, "메인 + 도구 3(검색·계산기·복수예가) + 상세 2장")
             for name in ("index.html", "sitemap.xml", "robots.txt", "404.html",
                          "assets/style.css", "assets/favicon.svg", "build.json"):
                 self.assertTrue((site / name).exists(), f"{name} 없음")
@@ -443,12 +444,12 @@ class TestBuilder(unittest.TestCase):
             self.assertIn("https://sample.test/sitemap.xml",
                           (site / "robots.txt").read_text(encoding="utf-8"))
 
-            # 모든 내부 링크가 실제 파일을 가리킨다
+            # 모든 내부 링크가 실제 파일을 가리킨다 (?쿼리·#앵커·JS 템플릿 제외)
             for html_file in site.rglob("*.html"):
                 for href in re.findall(r'href="([^"]+)"', html_file.read_text(encoding="utf-8")):
-                    if href.startswith(("http", "mailto:", "tel:", "#")):
+                    if href.startswith(("http", "mailto:", "tel:", "#")) or "'" in href or "+" in href:
                         continue
-                    path = href.split("#")[0]
+                    path = href.split("#")[0].split("?")[0]
                     if path:
                         self.assertTrue((html_file.parent / path).resolve().exists(),
                                         f"{html_file.name}: 깨진 링크 {href}")
@@ -476,6 +477,243 @@ class TestBuilder(unittest.TestCase):
                                   site_url="https://sample.test", exclude_sim=True)
             self.assertEqual(again["pages"], 1)
             self.assertTrue((site / "keep.txt").exists())
+
+
+class TestLowerLimit(unittest.TestCase):
+    """복수예가·낙찰하한가 계산기(limitpage.py) — 화면 JS와 같은 산식의 참조함수 검증."""
+
+    def test_estimate_price_and_ceil(self):
+        # 100,000,000 × 100% = 100,000,000 (경계)
+        self.assertEqual(limitpage.estimate_price(100_000_000, 100.0), 100_000_000)
+        # 100,000,000 × 99.5% = 99,500,000
+        self.assertEqual(limitpage.estimate_price(100_000_000, 99.5), 99_500_000)
+        # 원 미만 절상: 100,000,001 × 100% = 100,000,001,
+        # 100,000,001 × 99.99% = 99,990,001.0 - 1e-9 → 99,990,001
+        self.assertEqual(limitpage.estimate_price(100_000_001, 100.0), 100_000_001)
+        self.assertEqual(limitpage.estimate_price(101_000_001, 99.5), 100_495_001)
+        # 1,000,001 × 100.25% = 1,002,501.0025 → 1,002,502 (절상)
+        self.assertEqual(limitpage.estimate_price(1_000_001, 100.25), 1_002_502)
+        for bad in (0, -1):
+            with self.assertRaises(ValueError):
+                limitpage.estimate_price(bad, 100.0)
+        with self.assertRaises(ValueError):
+            limitpage.estimate_price(100_000_000, 0)
+
+    def test_lower_limit_without_a_value(self):
+        # 예정가격 1억 원 × 87.745% = 87,745,000 (딱 떨어지는 경계)
+        self.assertEqual(limitpage.lower_limit(100_000_000, 87.745), 87_745_000)
+        # 예정가격 1억 원 × 89.745% = 89,745,000
+        self.assertEqual(limitpage.lower_limit(100_000_000, 89.745), 89_745_000)
+        # 원 미만 절상: 100,000,001 × 89.745% = 89,745,000.89745 → 89,745,001
+        self.assertEqual(limitpage.lower_limit(100_000_001, 89.745), 89_745_001)
+        # A값 0 은 미적용과 같다
+        self.assertEqual(limitpage.lower_limit(100_000_000, 89.745, 0),
+                         limitpage.lower_limit(100_000_000, 89.745))
+        self.assertEqual(limitpage.lower_limit(100_000_000, 100.0), 100_000_000)
+
+    def test_lower_limit_with_a_value(self):
+        # (1억 − 1,000만) × 89.745% + 1,000만 = 80,770,500 + 10,000,000 = 90,770,500
+        self.assertEqual(limitpage.lower_limit(100_000_000, 89.745, 10_000_000),
+                         90_770_500)
+        # A값이 있으면 A값 없이 곱한 값보다 항상 크다(하한율 < 100%)
+        plain = limitpage.lower_limit(100_000_000, 89.745)
+        with_a = limitpage.lower_limit(100_000_000, 89.745, 10_000_000)
+        self.assertGreater(with_a, plain)
+        # 공식 그대로: (예정가격 − A) × 하한율 + A
+        est, a, rate = 250_000_000, 12_345_678, 88.745
+        expected = int(__import__("math").ceil((est - a) * rate / 100 + a - 1e-6))
+        self.assertEqual(limitpage.lower_limit(est, rate, a), expected)
+        # 경계: A값이 예정가격과 같아지는 경우는 오류
+        with self.assertRaises(ValueError):
+            limitpage.lower_limit(100_000_000, 89.745, 100_000_000)
+        with self.assertRaises(ValueError):
+            limitpage.lower_limit(100_000_000, 89.745, 120_000_000)
+        with self.assertRaises(ValueError):
+            limitpage.lower_limit(100_000_000, 0, 0)
+        with self.assertRaises(ValueError):
+            limitpage.lower_limit(100_000_000, 101, 0)
+
+    def test_generate_evals_spread_2(self):
+        import random
+        rng = random.Random(20261229)
+        base = 100_000_000
+        for _ in range(50):
+            evals = limitpage.generate_evals(base, 2.0, rng)
+            self.assertEqual(len(evals), 15)
+            self.assertEqual(len(set(evals)), 15, "예비가격은 서로 달라야 한다")
+            self.assertGreaterEqual(min(evals), 98_000_000)  # −2% 경계
+            self.assertLessEqual(max(evals), 102_000_000)    # +2% 경계
+        # 경계값: 기초금액의 정확히 −2% / +2% 도 범위 안이다
+        lo, hi = limitpage.spread_bounds(base, 2.0)
+        self.assertEqual((lo, hi), (98_000_000, 102_000_000))
+        # 너무 작은 기초금액(구간에 정수 15개 미만)은 오류
+        with self.assertRaises(ValueError):
+            limitpage.generate_evals(100, 2.0, rng)
+        with self.assertRaises(ValueError):
+            limitpage.generate_evals(0, 2.0, rng)
+
+    def test_generate_evals_spread_3_local(self):
+        import random
+        rng = random.Random(7)
+        base = 300_000_000
+        for _ in range(50):
+            evals = limitpage.generate_evals(base, 3.0, rng)
+            self.assertEqual(len(evals), 15)
+            self.assertEqual(len(set(evals)), 15)
+            plus = [v for v in evals if v >= base]
+            minus = [v for v in evals if v < base]
+            self.assertEqual(len(plus), 7, "지방 ±3%는 0~+3% 7개")
+            self.assertEqual(len(minus), 8, "지방 ±3%는 0~−3% 8개")
+            self.assertGreaterEqual(min(evals), 291_000_000)  # −3% 경계
+            self.assertLessEqual(max(evals), 309_000_000)     # +3% 경계
+
+    def test_draw_picks_and_average_estimate(self):
+        import random
+        rng = random.Random(99)
+        evals = limitpage.generate_evals(100_000_000, 2.0, rng)
+        picks = limitpage.draw_picks(evals, rng)
+        self.assertEqual(len(picks), 4)
+        for p in picks:
+            self.assertIn(p, evals)
+        # 평균 = 4개 합 ÷ 4, 원 미만 절상
+        self.assertEqual(limitpage.average_estimate([100_000_000, 100_000_000,
+                                                      100_000_000, 100_000_001]),
+                         100_000_001)
+        self.assertEqual(limitpage.average_estimate([100_000_001, 100_000_001,
+                                                      100_000_001, 100_000_002]),
+                         100_000_002)  # 100,000,001.25 → 절상
+        self.assertEqual(limitpage.average_estimate([100_000_000] * 4), 100_000_000)
+        with self.assertRaises(ValueError):
+            limitpage.average_estimate([])
+        with self.assertRaises(ValueError):
+            limitpage.draw_picks(evals[:10], rng)
+        # simulate: 추첨된 4개의 평균이 예정가격, 사정률은 변동폭 안
+        sim = limitpage.simulate(100_000_000, 2.0, rng)
+        self.assertEqual(len(sim["evals"]), 15)
+        self.assertEqual(sim["estimate"], limitpage.average_estimate(sim["picks"]))
+        self.assertGreaterEqual(sim["sajung"], 98.0)
+        self.assertLessEqual(sim["sajung"], 102.0)
+        self.assertEqual(sim["estimate"], limitpage.ceil_won(sum(sim["picks"]) / 4))
+
+    def test_sajung_table_and_csv(self):
+        rows = limitpage.sajung_table(100_000_000, 89.745, 0, 2.0)
+        self.assertEqual(len(rows), 9, "±2%는 98.0~102.0 0.5 간격 9행")
+        self.assertEqual(rows[0]["sajung"], 98.0)
+        self.assertEqual(rows[-1]["sajung"], 102.0)
+        self.assertEqual(rows[4]["sajung"], 100.0)
+        self.assertEqual(rows[4]["estimate"], 100_000_000)
+        self.assertEqual(rows[4]["limit"], 89_745_000)
+        self.assertEqual(rows[0]["estimate"], 98_000_000)
+        self.assertEqual(rows[0]["limit"], limitpage.lower_limit(98_000_000, 89.745))
+        self.assertEqual(rows[-1]["limit"], limitpage.lower_limit(102_000_000, 89.745))
+        self.assertAlmostEqual(rows[4]["ratio"], 89.745, places=3)
+        # 지방 ±3%는 97.0~103.0 0.5 간격 13행
+        rows3 = limitpage.sajung_table(100_000_000, 89.745, 0, 3.0)
+        self.assertEqual(len(rows3), 13)
+        self.assertEqual(rows3[0]["sajung"], 97.0)
+        self.assertEqual(rows3[-1]["sajung"], 103.0)
+        # A값 반영 표: 100% 행이 A값 공식과 일치
+        rows_a = limitpage.sajung_table(100_000_000, 89.745, 10_000_000, 2.0)
+        self.assertEqual(rows_a[4]["limit"], 90_770_500)
+        # 단조 증가(사정률이 오르면 하한가도 오른다)
+        lims = [r["limit"] for r in rows]
+        self.assertEqual(lims, sorted(lims))
+        # CSV
+        csv_text = limitpage.to_csv(rows, base=100_000_000, floor_rate=89.745, a_value=0)
+        lines = csv_text.strip().splitlines()
+        self.assertIn("사정률(%),예정가격(원),낙찰하한가(원),기초금액 대비 투찰률(%)", lines)
+        self.assertEqual(len(lines), 6 + 9)
+        self.assertTrue(lines[-1].startswith("102.0,102000000,"))
+        self.assertIn("기초금액(원),100000000", lines)
+        self.assertIn("낙찰하한율(%),89.745", lines)
+        self.assertIn("A값(원),0", lines)
+
+    def test_presets_cover_brief_values(self):
+        build_old = {p["old"] for p in limitpage.PRESETS["build"]}
+        service_old = {p["old"] for p in limitpage.PRESETS["service"]}
+        goods_old = {p["old"] for p in limitpage.PRESETS["goods"]}
+        self.assertTrue({87.745, 86.745, 85.495, 82.995, 80.495} <= build_old)
+        self.assertTrue({87.745, 84.245, 82.995, 80.495, 79.995} <= service_old)
+        self.assertTrue({84.245, 80.495, 87.745} <= goods_old)
+        for biz in ("build", "service", "goods"):
+            for p in limitpage.PRESETS[biz]:
+                self.assertGreater(p["cur"], p["old"])
+                self.assertTrue(0 < p["cur"] <= 100)
+
+    def test_page_html_and_ld(self):
+        html = limitpage.body_html("../")
+        self.assertIn('id="baseAmount"', html)
+        self.assertIn('data-spread="2"', html)
+        self.assertIn('data-spread="3"', html)
+        self.assertIn('id="sajungRate"', html)
+        self.assertIn('id="floorRate"', html)
+        self.assertIn('id="useA"', html)
+        self.assertIn('id="aValue"', html)
+        self.assertIn('id="limitTableBody"', html)
+        self.assertIn('id="copyTable"', html)
+        self.assertIn('id="csvTable"', html)
+        self.assertIn('href="../tools/bid-search.html"', html)
+        self.assertIn('href="../tools/bid-calculator.html"', html)
+        self.assertIn('href="../index.html"', html)
+        self.assertIn("복수예가", html)
+        self.assertIn("87.745", html)
+        self.assertIn("89.745", html)
+        # FAQ 6개
+        self.assertEqual(html.count('class="faq-item"'), len(limitpage.FAQ_ITEMS))
+        self.assertGreaterEqual(len(limitpage.FAQ_ITEMS), 5)
+        ld = limitpage.ld_json("https://g2bbriefing.kr", "2026-12-29T21:00:00+09:00")
+        self.assertIn("WebApplication", ld)
+        self.assertIn("FAQPage", ld)
+        self.assertIn("BreadcrumbList", ld)
+        self.assertIn("https://g2bbriefing.kr/tools/bid-lower-limit.html", ld)
+        # JSON-LD 가 유효한 JSON 인지
+        raw = ld.split("<script type=\"application/ld+json\">")[1].split("</script>")[0]
+        data = json.loads(raw)
+        self.assertEqual(len(data["@graph"]), 3)
+
+    def test_build_publishes_lower_limit_tool(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_dir = Path(tmp)
+            out = _sample(tmp_dir, "sample-a")
+            _sample(tmp_dir, "sample-national", scope="national", region="전국",
+                    other="sample-a")
+            info = builder.build(output_dir=out, site_dir=tmp_dir / "site",
+                                 site_url="https://sample.test/", exclude_sim=False)
+            site = tmp_dir / "site"
+            tool = site / limitpage.TOOL_PATH
+            self.assertTrue(tool.exists(), "bid-lower-limit.html 이 생성되어야 한다")
+            tool_html = tool.read_text(encoding="utf-8")
+            self.assertIn('rel="canonical" href="https://sample.test/tools/bid-lower-limit.html"', tool_html)
+            self.assertIn('property="og:title"', tool_html)
+            self.assertIn("FAQPage", tool_html)
+            self.assertIn('href="../tools/bid-search.html"', tool_html)
+            self.assertIn('href="../tools/bid-calculator.html"', tool_html)
+            sitemap = (site / "sitemap.xml").read_text(encoding="utf-8")
+            self.assertIn("https://sample.test/tools/bid-lower-limit.html", sitemap)
+            index = (site / "index.html").read_text(encoding="utf-8")
+            self.assertIn("tools/bid-lower-limit.html", index)
+            self.assertIn("복수예가", index)
+            calc = (site / calcpage_file()).read_text(encoding="utf-8")
+            self.assertIn("bid-lower-limit.html", calc)
+            search = (site / "tools/bid-search.html").read_text(encoding="utf-8")
+            self.assertIn("bid-lower-limit.html", search)
+            css = (site / "assets/style.css").read_text(encoding="utf-8")
+            self.assertIn(".eval-grid", css)
+            self.assertIn(".seg-btn", css)
+            # 모든 내부 링크가 실제 파일을 가리킨다(새 도구 페이지 포함; ?쿼리·#앵커 제거)
+            for html_file in site.rglob("*.html"):
+                for href in re.findall(r'href="([^"]+)"', html_file.read_text(encoding="utf-8")):
+                    if href.startswith(("http", "mailto:", "tel:", "#")) or "'" in href or "+" in href:
+                        continue
+                    path = href.split("#")[0].split("?")[0]
+                    if path:
+                        self.assertTrue((html_file.parent / path).resolve().exists(),
+                                        f"{html_file.name}: 깨진 링크 {href}")
+
+
+def calcpage_file() -> str:
+    import calcpage
+    return calcpage.TOOL_PATH
 
 
 if __name__ == "__main__":
