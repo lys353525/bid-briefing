@@ -603,8 +603,8 @@ body.tool .search-section{padding-top:24px}
 @media (max-width:420px){
   .bid-figures{grid-template-columns:1fr}
   .filter-card{padding:14px 12px}
-  .search-stats li{flex:1 1 auto;max-width:100%}
-  .search-stats li + li{border-left:0;padding-left:12px}
+  .search-stats li{flex:1 1 auto;max-width:100%;padding:7px 10px}
+  .search-stats li + li{border-left:0;padding-left:10px}
 }
 @media print{
   .filter-card,.more-wrap,.result-head{display:none!important}
