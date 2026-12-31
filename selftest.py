@@ -42,6 +42,19 @@ def _settings(tmp: Path, days: int = 14):
     )
 
 
+def _raw_item(no: str, ordinal: str, name: str, org: str, budget, posted: str,
+              close: str = "2027-02-01 10:00:00") -> dict:
+    """중복 제거 테스트용 나라장터 원본 레코드(필드명은 API와 동일)."""
+    return {"payload": {
+        "bidNtceNo": no, "bidNtceOrd": ordinal, "bidNtceNm": name,
+        "dminsttNm": org, "ntceInsttNm": org,
+        "bidNtceDt": posted, "bidClseDt": close,
+        "asignBdgtAmt": str(budget) if budget else "",
+        "presmptPrce": "", "indstrytyNm": "", "cntrctCnclsMthdNm": "제한경쟁",
+        "bidMethdNm": "전자입찰", "bidNtceDtlUrl": "",
+    }, "biz_type": "공사"}
+
+
 def _page(tmp: Path, scope: str = "national"):
     s = _settings(tmp)
     result = collector.simulate(s)
@@ -122,6 +135,87 @@ class TestCalculator(unittest.TestCase):
         notices = [{"posted_date": d.date()}]
         self.assertEqual(len(calculator.slice_window(notices, date(2026, 11, 1), date(2026, 11, 7))), 1)
         self.assertEqual(len(calculator.slice_window(notices, date(2026, 10, 1), date(2026, 10, 31))), 0)
+
+
+class TestDuplicateNotices(unittest.TestCase):
+    """정정 차수·재공고로 생기는 같은 공고 중복 제거."""
+
+    def _build(self, items):
+        return calculator.build_notices(items, date(2026, 12, 31))
+
+    def test_same_notice_number_keeps_latest_ord(self):
+        items = [
+            _raw_item("R26BK01930255", "000", "제주특별자치도 광역폐기물 소각시설 조성사업", "한국환경공단",
+                      191_103_636_364, "2026-12-30 14:24:00"),
+            _raw_item("R26BK01930255", "001", "제주특별자치도 광역폐기물 소각시설 조성사업", "한국환경공단",
+                      191_103_636_364, "2026-12-30 16:04:51"),
+        ]
+        notices = self._build(items)
+        self.assertEqual(len(notices), 1)
+        self.assertEqual(notices[0]["ord"], "001")
+
+    def test_reannouncement_with_new_notice_number_is_merged(self):
+        items = [
+            _raw_item("R26BK01930255", "001", "제주특별자치도 광역폐기물 소각시설 조성사업", "한국환경공단",
+                      191_103_636_364, "2026-12-30 16:04:51"),
+            _raw_item("R26BK01930708", "000", "제주특별자치도 광역폐기물 소각시설 조성사업", "한국환경공단",
+                      191_103_636_364, "2026-12-30 16:17:41"),
+        ]
+        notices = self._build(items)
+        self.assertEqual(len(notices), 1)
+        self.assertEqual(notices[0]["no"], "R26BK01930708")   # 가장 최근 게시본
+
+    def test_same_title_different_budget_are_kept(self):
+        # 같은 기관이 같은 제목으로 예산이 다른 감리용역 여러 건을 내는 경우는 별개 공고
+        items = [
+            _raw_item("R26BK01928874", "000", "(PQ심사)3차 읍면단위 LPG배관망구축사업 감리용역",
+                      "재단법인 한국엘피지사업관리원", 680_306_000, "2026-12-29 17:18:23"),
+            _raw_item("R26BK01929139", "000", "(PQ심사)3차 읍면단위 LPG배관망구축사업 감리용역",
+                      "재단법인 한국엘피지사업관리원", 606_727_000, "2026-12-29 18:11:26"),
+        ]
+        self.assertEqual(len(self._build(items)), 2)
+
+    def test_missing_budget_is_not_merged(self):
+        items = [
+            _raw_item("R26BK00000001", "000", "공고명", "기관", None, "2026-12-29 10:00:00"),
+            _raw_item("R26BK00000002", "000", "공고명", "기관", None, "2026-12-29 11:00:00"),
+        ]
+        self.assertEqual(len(self._build(items)), 2)
+
+    def test_repeat_beyond_merge_window_is_kept(self):
+        items = [
+            _raw_item("R26BK00000001", "000", "연간 유지보수 용역", "기관", 100_000_000, "2026-10-01 10:00:00"),
+            _raw_item("R26BK00000002", "000", "연간 유지보수 용역", "기관", 100_000_000, "2026-12-29 10:00:00"),
+        ]
+        self.assertEqual(len(self._build(items)), 2)
+
+    def test_name_spacing_does_not_block_merge(self):
+        items = [
+            _raw_item("R26BK00000001", "000", "2027년  학교 급식  식자재 구매", "기관", 100_000_000,
+                      "2026-12-29 10:00:00"),
+            _raw_item("R26BK00000002", "000", "2027년 학교 급식 식자재 구매", "기관", 100_000_000,
+                      "2026-12-29 15:00:00"),
+        ]
+        self.assertEqual(len(self._build(items)), 1)
+
+    def test_top_rows_has_no_duplicate_projects(self):
+        items = [
+            _raw_item("R26BK01930255", "000", "제주특별자치도 광역폐기물 소각시설 조성사업", "한국환경공단",
+                      191_103_636_364, "2026-12-30 14:24:00"),
+            _raw_item("R26BK01930255", "001", "제주특별자치도 광역폐기물 소각시설 조성사업", "한국환경공단",
+                      191_103_636_364, "2026-12-30 16:04:51"),
+            _raw_item("R26BK01930708", "000", "제주특별자치도 광역폐기물 소각시설 조성사업", "한국환경공단",
+                      191_103_636_364, "2026-12-30 16:17:41"),
+            _raw_item("R26BK01930300", "000", "송현동 국립문화시설 건립공사(건축)", "문화체육관광부",
+                      59_988_360_000, "2026-12-30 10:00:00"),
+        ]
+        notices = self._build(items)
+        cur = calculator.slice_window(notices, date(2026, 12, 25), date(2026, 12, 31))
+        rows = calculator._top_rows(cur, 10)
+        self.assertEqual([r["rank"] for r in rows], ["1", "2"])
+        self.assertEqual(len({r["name"] for r in rows}), 2)
+        self.assertEqual(rows[0]["name"], "제주특별자치도 광역폐기물 소각시설 조성사업")
+        self.assertEqual(rows[1]["name"], "송현동 국립문화시설 건립공사(건축)")
 
 
 class TestCollectorDb(unittest.TestCase):
@@ -242,7 +336,9 @@ class TestEndToEnd(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             tmp_dir = Path(tmp)
             env = dict(os.environ)
-            env.pop("DATA_GO_KR_KEY", None)
+            # .env 파일에 키가 있어도 테스트는 항상 시뮬레이션으로 돌린다(config 가 setdefault 라
+            # 빈 문자열을 넣어 두면 .env 값으로 덮어쓰지 않는다).
+            env["DATA_GO_KR_KEY"] = ""
             proc = subprocess.run(
                 [sys.executable, str(ENGINE_DIR / "pipeline.py"),
                  "--as-of", AS_OF.isoformat(), "--days", "14",
@@ -282,10 +378,12 @@ class TestEndToEnd(unittest.TestCase):
                     "--as-of", AS_OF.isoformat(), "--days", "14",
                     "--db", str(tmp_dir / "e2e.db"), "--output", str(tmp_dir / "out"),
                     "--raw", str(tmp_dir / "raw"), "--site", str(tmp_dir / "site")]
-            first = subprocess.run(args, capture_output=True, text=True, cwd=str(ENGINE_DIR), timeout=180)
+            env = dict(os.environ)
+            env["DATA_GO_KR_KEY"] = ""      # .env 키와 무관하게 시뮬레이션으로
+            first = subprocess.run(args, capture_output=True, text=True, env=env, cwd=str(ENGINE_DIR), timeout=180)
             self.assertEqual(first.returncode, 0)
             before = {f.name: f.stat().st_mtime for f in (tmp_dir / "out").glob("*.md")}
-            second = subprocess.run(args, capture_output=True, text=True, cwd=str(ENGINE_DIR), timeout=180)
+            second = subprocess.run(args, capture_output=True, text=True, env=env, cwd=str(ENGINE_DIR), timeout=180)
             self.assertEqual(second.returncode, 0)
             after = {f.name: f.stat().st_mtime for f in (tmp_dir / "out").glob("*.md")}
             self.assertEqual(before, after, "변경 없는 페이지는 다시 쓰지 않는다")
@@ -294,7 +392,7 @@ class TestEndToEnd(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             tmp_dir = Path(tmp)
             env = dict(os.environ)
-            env.pop("DATA_GO_KR_KEY", None)
+            env["DATA_GO_KR_KEY"] = ""        # .env 키를 무시하고 키 없는 상태를 만든다
             proc = subprocess.run(
                 [sys.executable, str(ENGINE_DIR / "pipeline.py"), "--mode", "live",
                  "--db", str(tmp_dir / "x.db"), "--output", str(tmp_dir / "out"),

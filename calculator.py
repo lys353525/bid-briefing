@@ -9,7 +9,9 @@ facts와 대조하고, 핵심 수치는 원본 공고에서 다시 계산해 교
 """
 from __future__ import annotations
 
+import re
 import statistics
+import unicodedata
 from collections import Counter, defaultdict
 from datetime import date, datetime, timedelta
 from typing import Iterable, Optional
@@ -129,6 +131,72 @@ def build_notice(item: dict, as_of: date) -> Optional[dict]:
     }
 
 
+# 같은 사업이 공고번호나 차수를 바꿔 다시 올라오는 경우(정정공고·재공고)를 한 건으로 합친다.
+# 공고번호가 달라도 공고명·수요기관·예산이 모두 같으면 재공고로 보고, 게시 간격이 이 기간
+# 안이면 최신 공고만 남긴다. 이 기간을 넘기면 별개의 반복 발주로 본다.
+REANNOUNCE_MERGE_DAYS = 60
+
+
+def _norm_key_text(text: str) -> str:
+    """공고명·기관명 비교용 키: NFKC 정규화 + 소문자 + 공백·문장부호 제거."""
+    return re.sub(r"[\s\W_]+", "", unicodedata.normalize("NFKC", str(text or "")).lower())
+
+
+def _ord_value(ord_text: str) -> int:
+    try:
+        return int(str(ord_text).strip())
+    except (TypeError, ValueError):
+        return -1
+
+
+def _version_key(notice: dict) -> tuple:
+    """공고번호가 같을 때 어느 레코드가 더 최신인지 판단하는 기준."""
+    return (_ord_value(notice.get("ord", "")), notice["posted"],
+            notice.get("revision") or 0, notice["no"])
+
+
+def dedupe_notices(notices: list[dict]) -> list[dict]:
+    """차수 변경·재공고로 생긴 같은 공고 중복을 한 건으로 합친다.
+
+    1) 공고번호(bidNtceNo)가 같으면 가장 높은 차수(bidNtceOrd)의 최신본만 남긴다.
+       나라장터 정정공고는 같은 공고번호에 차수가 올라가며 다시 올라온다.
+    2) 공고번호가 달라도 정규화한 (공고명, 수요기관, 예산)이 모두 같으면 같은 사업의
+       재공고로 보고 가장 최근 게시본만 남긴다. 게시일이 REANNOUNCE_MERGE_DAYS일을
+       넘게 떨어져 있으면 별개 공고로 두고, 예산이 미공개(None)인 건은 합치지 않는다.
+       (같은 기관이 같은 제목으로 예산이 다른 여러 건의 감리용역을 내는 경우가 있어
+        예산은 반드시 같아야 병합한다.)
+    """
+    latest_by_no: dict[str, dict] = {}
+    for idx, n in enumerate(notices):
+        key = n.get("no") or f"__no_{idx}"
+        prev = latest_by_no.get(key)
+        if prev is None or _version_key(n) > _version_key(prev):
+            latest_by_no[key] = n
+
+    groups: dict[tuple, list[dict]] = defaultdict(list)
+    for idx, n in enumerate(latest_by_no.values()):
+        if n.get("budget") is None:
+            groups[("__solo__", idx)].append(n)          # 예산 미공개 건은 병합하지 않는다
+        else:
+            groups[(_norm_key_text(n["name"]), _norm_key_text(n["org"]), n["budget"])].append(n)
+
+    kept: list[dict] = []
+    for group in groups.values():
+        if len(group) == 1:
+            kept.append(group[0])
+            continue
+        group.sort(key=lambda n: (n["posted"], _ord_value(n.get("ord", "")), n["no"]))
+        anchor = group[-1]
+        kept.append(anchor)
+        for n in reversed(group[:-1]):
+            if (anchor["posted_date"] - n["posted_date"]).days <= REANNOUNCE_MERGE_DAYS:
+                continue
+            kept.append(n)
+            anchor = n
+    kept.sort(key=lambda r: (r["posted"], r["no"], _ord_value(r.get("ord", ""))))
+    return kept
+
+
 def build_notices(items: Iterable[dict], as_of: date) -> list[dict]:
     out, seen = [], set()
     for item in items:
@@ -141,7 +209,7 @@ def build_notices(items: Iterable[dict], as_of: date) -> list[dict]:
         seen.add(key)
         out.append(rec)
     out.sort(key=lambda r: (r["posted"], r["no"]))
-    return out
+    return dedupe_notices(out)
 
 
 # --------------------------------------------------------------------------
@@ -393,6 +461,7 @@ def _method_notes(settings: Settings, window: dict, scope_label: str) -> list[st
     notes = [
         f"집계 대상은 공고게시일시(bidNtceDt)가 {window['range_ko']}에 속하는 나라장터 입찰공고입니다.",
         "예산은 배정예산(asignBdgtAmt)을 우선 사용하고, 값이 없으면 추정가격(presmptPrce)으로 대체했습니다. 둘 다 없으면 '미공개'로 두고 평균·중위 계산에서 제외했습니다.",
+        "같은 공고가 정정(공고차수 변경)되거나 같은 사업이 재공고(공고명·수요기관·예산이 모두 같은 공고)로 다시 올라오면 가장 최근 공고 한 건만 집계합니다.",
         "증감률은 (이번 기간 값 − 지난 기간 값) ÷ 지난 기간 값 × 100으로 계산해 소수 첫째 자리에서 반올림했습니다.",
         "금액은 읽기 쉽도록 만 원 단위로 반올림해 표시하며, 표시된 금액을 그대로 더하면 원본 합계와 최대 1만 원 미만 차이가 날 수 있습니다. 증감률과 순위는 원본 정수 금액으로 계산했습니다.",
         "중위값은 예산이 공개된 공고들의 중앙값이며, 평균이 큰 공고 몇 건에 끌려가는 왜곡을 보완하는 지표입니다.",
