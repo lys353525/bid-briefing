@@ -22,6 +22,7 @@
   <url><loc>https://g2bbriefing.kr/bids/2026-w51-top-budget.html</loc><lastmod>2026-12-20</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w52-top-budget.html</loc><lastmod>2026-12-27</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w53-top-budget.html</loc><lastmod>2026-12-31</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://g2bbriefing.kr/bids/2026-w53-region-gyeonggi.html</loc><lastmod>2026-12-31</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w50-region-gyeongbuk.html</loc><lastmod>2026-12-13</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w49-region-seoul.html</loc><lastmod>2026-12-06</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w52-region-gyeonggi.html</loc><lastmod>2026-12-27</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
@@ -30,9 +31,10 @@
   <url><loc>https://g2bbriefing.kr/bids/2026-w49-region-gyeonggi.html</loc><lastmod>2026-12-06</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w51-region-gyeonggi.html</loc><lastmod>2026-12-20</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w50-region-gyeongnam.html</loc><lastmod>2026-12-13</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://g2bbriefing.kr/bids/2026-w53-region-seoul.html</loc><lastmod>2026-12-31</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w51-region-gyeongbuk.html</loc><lastmod>2026-12-20</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w50-region-seoul.html</loc><lastmod>2026-12-13</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://g2bbriefing.kr/bids/2026-w53-region-gyeongbuk.html</loc><lastmod>2026-12-31</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://g2bbriefing.kr/bids/2026-w53-region-seoul.html</loc><lastmod>2026-12-31</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w51-region-jeonnam.html</loc><lastmod>2026-12-20</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w49-region-daegu.html</loc><lastmod>2026-12-06</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w52-region-seoul.html</loc><lastmod>2026-12-27</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
@@ -40,54 +42,52 @@
   <url><loc>https://g2bbriefing.kr/bids/2026-w51-region-busan.html</loc><lastmod>2026-12-20</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w49-region-gyeongnam.html</loc><lastmod>2026-12-06</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w51-region-gyeongnam.html</loc><lastmod>2026-12-20</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://g2bbriefing.kr/bids/2026-w53-region-gyeongbuk.html</loc><lastmod>2026-12-31</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w50-region-gangwon.html</loc><lastmod>2026-12-13</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w51-region-jeonbuk.html</loc><lastmod>2026-12-20</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w50-region-jeonnam.html</loc><lastmod>2026-12-13</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w47-region-gyeonggi.html</loc><lastmod>2026-11-22</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w52-region-incheon.html</loc><lastmod>2026-12-27</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w49-region-jeonnam.html</loc><lastmod>2026-12-06</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://g2bbriefing.kr/bids/2026-w53-region-gyeonggi.html</loc><lastmod>2026-12-31</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w51-region-chungnam.html</loc><lastmod>2026-12-20</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w50-region-jeonbuk.html</loc><lastmod>2026-12-13</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w48-region-seoul.html</loc><lastmod>2026-11-29</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w52-region-jeonnam.html</loc><lastmod>2026-12-27</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w46-region-gyeonggi.html</loc><lastmod>2026-11-15</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w49-region-gyeongbuk.html</loc><lastmod>2026-12-06</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://g2bbriefing.kr/bids/2026-w53-region-incheon.html</loc><lastmod>2026-12-31</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w52-region-gyeongnam.html</loc><lastmod>2026-12-27</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w51-region-gangwon.html</loc><lastmod>2026-12-20</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://g2bbriefing.kr/bids/2026-w53-region-jeonnam.html</loc><lastmod>2026-12-31</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w52-region-gyeongbuk.html</loc><lastmod>2026-12-27</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w53-region-gangwon.html</loc><lastmod>2026-12-31</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://g2bbriefing.kr/bids/2026-w53-region-chungnam.html</loc><lastmod>2026-12-31</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w49-region-busan.html</loc><lastmod>2026-12-06</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w49-region-jeonbuk.html</loc><lastmod>2026-12-06</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://g2bbriefing.kr/bids/2026-w53-region-incheon.html</loc><lastmod>2026-12-31</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://g2bbriefing.kr/bids/2026-w53-region-gyeongnam.html</loc><lastmod>2026-12-31</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://g2bbriefing.kr/bids/2026-w53-region-chungbuk.html</loc><lastmod>2026-12-31</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w48-region-gyeonggi.html</loc><lastmod>2026-11-29</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w50-region-chungbuk.html</loc><lastmod>2026-12-13</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w50-region-chungnam.html</loc><lastmod>2026-12-13</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w50-region-incheon.html</loc><lastmod>2026-12-13</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://g2bbriefing.kr/bids/2026-w53-region-chungnam.html</loc><lastmod>2026-12-31</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w52-region-chungnam.html</loc><lastmod>2026-12-27</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://g2bbriefing.kr/bids/2026-w53-region-chungbuk.html</loc><lastmod>2026-12-31</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://g2bbriefing.kr/bids/2026-w53-region-gyeongnam.html</loc><lastmod>2026-12-31</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w49-region-chungnam.html</loc><lastmod>2026-12-06</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w51-region-chungbuk.html</loc><lastmod>2026-12-20</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w49-region-incheon.html</loc><lastmod>2026-12-06</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w48-region-jeonnam.html</loc><lastmod>2026-11-29</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://g2bbriefing.kr/bids/2026-w49-region-gangwon.html</loc><lastmod>2026-12-06</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w53-region-busan.html</loc><lastmod>2026-12-31</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://g2bbriefing.kr/bids/2026-w47-region-seoul.html</loc><lastmod>2026-11-22</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w53-region-daegu.html</loc><lastmod>2026-12-31</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://g2bbriefing.kr/bids/2026-w49-region-gangwon.html</loc><lastmod>2026-12-06</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w53-region-jeonbuk.html</loc><lastmod>2026-12-31</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://g2bbriefing.kr/bids/2026-w47-region-seoul.html</loc><lastmod>2026-11-22</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w46-region-daegu.html</loc><lastmod>2026-11-15</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://g2bbriefing.kr/bids/2026-w53-region-jeonnam.html</loc><lastmod>2026-12-31</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w46-region-seoul.html</loc><lastmod>2026-11-15</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w52-region-jeonbuk.html</loc><lastmod>2026-12-27</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w52-region-daegu.html</loc><lastmod>2026-12-27</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w51-region-incheon.html</loc><lastmod>2026-12-20</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://g2bbriefing.kr/bids/2026-w53-region-daejeon.html</loc><lastmod>2026-12-31</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w48-region-gyeongbuk.html</loc><lastmod>2026-11-29</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w49-region-chungbuk.html</loc><lastmod>2026-12-06</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w50-region-daegu.html</loc><lastmod>2026-12-13</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://g2bbriefing.kr/bids/2026-w53-region-daejeon.html</loc><lastmod>2026-12-31</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w51-region-daegu.html</loc><lastmod>2026-12-20</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w52-region-daejeon.html</loc><lastmod>2026-12-27</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w48-region-gyeongnam.html</loc><lastmod>2026-11-29</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
@@ -120,6 +120,7 @@
   <url><loc>https://g2bbriefing.kr/bids/2026-w45-region-daegu.html</loc><lastmod>2026-11-08</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w50-region-jeju.html</loc><lastmod>2026-12-13</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w52-region-ulsan.html</loc><lastmod>2026-12-27</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://g2bbriefing.kr/bids/2026-w53-region-jeju.html</loc><lastmod>2026-12-31</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w53-region-ulsan.html</loc><lastmod>2026-12-31</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w51-region-jeju.html</loc><lastmod>2026-12-20</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w47-region-gyeongbuk.html</loc><lastmod>2026-11-22</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
@@ -132,7 +133,6 @@
   <url><loc>https://g2bbriefing.kr/bids/2026-w46-region-busan.html</loc><lastmod>2026-11-15</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w46-region-gyeongnam.html</loc><lastmod>2026-11-15</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w47-region-daejeon.html</loc><lastmod>2026-11-22</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://g2bbriefing.kr/bids/2026-w53-region-jeju.html</loc><lastmod>2026-12-31</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w47-region-chungbuk.html</loc><lastmod>2026-11-22</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w47-region-jeju.html</loc><lastmod>2026-11-19</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w46-region-incheon.html</loc><lastmod>2026-11-15</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
@@ -154,6 +154,7 @@
   <url><loc>https://g2bbriefing.kr/bids/2026-w45-region-jeonbuk.html</loc><lastmod>2026-11-08</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w47-region-incheon.html</loc><lastmod>2026-11-22</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w45-region-jeju.html</loc><lastmod>2026-11-08</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://g2bbriefing.kr/bids/2026-w53-region-sejong.html</loc><lastmod>2026-12-31</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w45-region-daejeon.html</loc><lastmod>2026-11-07</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w45-region-ulsan.html</loc><lastmod>2026-11-08</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w51-region-gwangju.html</loc><lastmod>2026-12-20</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
@@ -165,7 +166,6 @@
   <url><loc>https://g2bbriefing.kr/bids/2026-w50-region-sejong.html</loc><lastmod>2026-12-13</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w45-region-chungbuk.html</loc><lastmod>2026-11-08</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w50-region-gwangju.html</loc><lastmod>2026-12-13</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://g2bbriefing.kr/bids/2026-w53-region-sejong.html</loc><lastmod>2026-12-31</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w51-region-sejong.html</loc><lastmod>2026-12-20</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w47-region-sejong.html</loc><lastmod>2026-11-19</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w49-region-gwangju.html</loc><lastmod>2026-12-03</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
@@ -173,15 +173,15 @@
   <url><loc>https://g2bbriefing.kr/bids/2026-w48-region-sejong.html</loc><lastmod>2026-11-29</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w51-field-construction.html</loc><lastmod>2026-12-20</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w53-field-construction.html</loc><lastmod>2026-12-31</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://g2bbriefing.kr/bids/2026-w53-field-civil.html</loc><lastmod>2026-12-31</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w49-field-construction.html</loc><lastmod>2026-12-06</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w50-field-construction.html</loc><lastmod>2026-12-13</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w52-field-construction.html</loc><lastmod>2026-12-27</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w51-field-civil.html</loc><lastmod>2026-12-20</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://g2bbriefing.kr/bids/2026-w53-field-civil.html</loc><lastmod>2026-12-31</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w50-field-civil.html</loc><lastmod>2026-12-13</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w51-field-goods.html</loc><lastmod>2026-12-20</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://g2bbriefing.kr/bids/2026-w52-field-goods.html</loc><lastmod>2026-12-27</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w53-field-goods.html</loc><lastmod>2026-12-31</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://g2bbriefing.kr/bids/2026-w52-field-goods.html</loc><lastmod>2026-12-27</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w49-field-civil.html</loc><lastmod>2026-12-06</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w49-field-goods.html</loc><lastmod>2026-12-06</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w48-field-construction.html</loc><lastmod>2026-11-29</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
@@ -196,13 +196,15 @@
   <url><loc>https://g2bbriefing.kr/bids/2026-w50-field-research.html</loc><lastmod>2026-12-13</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w51-field-research.html</loc><lastmod>2026-12-20</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w52-field-research.html</loc><lastmod>2026-12-27</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://g2bbriefing.kr/bids/2026-w53-field-electric.html</loc><lastmod>2026-12-31</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w52-field-itsw.html</loc><lastmod>2026-12-27</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w51-field-itsw.html</loc><lastmod>2026-12-20</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w51-field-electric.html</loc><lastmod>2026-12-20</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://g2bbriefing.kr/bids/2026-w53-field-electric.html</loc><lastmod>2026-12-31</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w50-field-electric.html</loc><lastmod>2026-12-13</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://g2bbriefing.kr/bids/2026-w53-field-fire.html</loc><lastmod>2026-12-31</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w52-field-electric.html</loc><lastmod>2026-12-27</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w51-field-fire.html</loc><lastmod>2026-12-20</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://g2bbriefing.kr/bids/2026-w53-field-research.html</loc><lastmod>2026-12-31</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w51-field-medical.html</loc><lastmod>2026-12-20</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w49-field-itsw.html</loc><lastmod>2026-12-06</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w50-field-fire.html</loc><lastmod>2026-12-13</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
@@ -211,15 +213,14 @@
   <url><loc>https://g2bbriefing.kr/bids/2026-w48-field-itsw.html</loc><lastmod>2026-11-29</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w47-field-construction.html</loc><lastmod>2026-11-22</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w46-field-education.html</loc><lastmod>2026-11-15</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://g2bbriefing.kr/bids/2026-w53-field-research.html</loc><lastmod>2026-12-31</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w50-field-itsw.html</loc><lastmod>2026-12-13</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w48-field-facility.html</loc><lastmod>2026-11-29</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://g2bbriefing.kr/bids/2026-w53-field-itsw.html</loc><lastmod>2026-12-31</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w49-field-medical.html</loc><lastmod>2026-12-06</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w46-field-construction.html</loc><lastmod>2026-11-15</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w48-field-research.html</loc><lastmod>2026-11-29</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w48-field-electric.html</loc><lastmod>2026-11-29</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w47-field-itsw.html</loc><lastmod>2026-11-22</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://g2bbriefing.kr/bids/2026-w53-field-fire.html</loc><lastmod>2026-12-31</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w48-field-fire.html</loc><lastmod>2026-11-29</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w46-field-facility.html</loc><lastmod>2026-11-15</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w52-field-fire.html</loc><lastmod>2026-12-27</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
@@ -228,14 +229,13 @@
   <url><loc>https://g2bbriefing.kr/bids/2026-w49-field-education.html</loc><lastmod>2026-12-06</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w46-field-itsw.html</loc><lastmod>2026-11-15</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w47-field-civil.html</loc><lastmod>2026-11-22</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://g2bbriefing.kr/bids/2026-w53-field-education.html</loc><lastmod>2026-12-31</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w46-field-electric.html</loc><lastmod>2026-11-15</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w50-field-facility.html</loc><lastmod>2026-12-13</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w45-field-civil.html</loc><lastmod>2026-11-08</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w48-field-education.html</loc><lastmod>2026-11-29</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w47-field-facility.html</loc><lastmod>2026-11-22</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w49-field-facility.html</loc><lastmod>2026-12-06</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://g2bbriefing.kr/bids/2026-w53-field-itsw.html</loc><lastmod>2026-12-31</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://g2bbriefing.kr/bids/2026-w53-field-education.html</loc><lastmod>2026-12-31</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w47-field-fire.html</loc><lastmod>2026-11-22</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w47-field-electric.html</loc><lastmod>2026-11-22</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://g2bbriefing.kr/bids/2026-w45-field-construction.html</loc><lastmod>2026-11-08</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
