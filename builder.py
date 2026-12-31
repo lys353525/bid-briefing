@@ -1954,7 +1954,7 @@ button{font:inherit}
   .masthead-lead{font-size:14px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .kpi-strip{margin-top:14px}
   .kpi{padding:9px 12px}
-  .kpi-value{font-size:17px;margin-top:2px;white-space:nowrap}
+  .kpi-value{font-size:16px;letter-spacing:-.035em;margin-top:2px;white-space:nowrap}
   .kpi-sub{margin-top:4px;font-size:11px}
   .kpi-sub .stat-prev{display:none}
   .launch-head{margin:14px 0 6px}
