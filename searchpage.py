@@ -499,8 +499,8 @@ body.tool .search-section{padding-top:26px}
 .filter-card{background:var(--surface-2);border:1px solid var(--line);padding:16px 18px}
 .filter-row{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px;margin-top:12px}
 .filter-row:first-child{margin-top:0}
-.filter-main .search-field{flex:1 1 260px}
 .filter-main .field{flex:0 1 132px}
+.filter-main .search-field{flex:1 1 320px}
 .filter-card .field{display:flex;flex-direction:column;gap:6px;margin:0}
 .filter-card .label{font-size:12px;font-weight:750;color:var(--ink-2);letter-spacing:.01em}
 .filter-card input[type=search],.filter-card select{width:100%;min-width:0;min-height:42px;font:inherit;
@@ -591,6 +591,7 @@ body.tool .search-section{padding-top:26px}
   .sorts{width:100%}
   .sort{flex:1 1 0;text-align:center}
   .bid-card{padding:14px}
+  .bid-title a{display:inline-block;padding:11px 0;margin:-11px 0;min-height:44px}
   .bid-actions .btn{min-height:44px}
   .bid-figures b{font-size:13.5px}
   .search-head .search-stats{gap:0}

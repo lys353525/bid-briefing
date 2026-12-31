@@ -1948,15 +1948,20 @@ button{font:inherit}
   .site-nav::-webkit-scrollbar{display:none}
   .site-nav a{min-height:44px;padding:0 10px;font-size:13.5px}
   .brand-text small{display:none}
-  .masthead{padding:18px 0 20px}
-  .masthead-title{font-size:27px;margin:12px 0 8px}
-  .masthead-lead{font-size:14.5px;line-height:1.65}
-  .kpi{padding:11px 12px}
-  .kpi-value{font-size:18px}
-  .kpi-sub{font-size:11px}
-  .launch-head{margin-top:18px}
-  .launch{min-height:62px;padding:12px 14px}
-  .launch-title{font-size:15.5px}
+  .masthead{padding:14px 0 14px}
+  .masthead-bar{padding-bottom:8px}
+  .masthead-title{font-size:26px;margin:10px 0 6px}
+  .masthead-lead{font-size:14px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .kpi-strip{margin-top:14px}
+  .kpi{padding:9px 12px}
+  .kpi-value{font-size:17px;margin-top:2px;white-space:nowrap}
+  .kpi-sub{margin-top:4px;font-size:11px}
+  .kpi-sub .stat-prev{display:none}
+  .launch-head{margin:14px 0 6px}
+  .launch{min-height:54px;padding:9px 12px;gap:10px}
+  .launch-title{font-size:15px}
+  .launch-desc{font-size:12px}
+  .about-list a{display:inline-flex;align-items:center;min-height:44px}
   .section{padding:32px 0}
   .section-head{flex-direction:column;align-items:flex-start;gap:6px}
   .section-count{border-left:0;padding-left:0}

@@ -510,6 +510,8 @@ body.tool .section:first-of-type{padding-top:30px}
   .slider-num{flex:1 1 120px}
   .preset{padding:6px 9px}
   .chip-btn,.jump{min-height:44px}
+  .input-money input{padding:13px 0}
+  .input-money.compact input{padding:11px 0}
   .input-money input{font-size:17.5px}
 }
 /* 좁은 화면에서는 표를 가로 스크롤 없이 한눈에 보이도록 줄인다 */
