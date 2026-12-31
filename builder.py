@@ -1951,7 +1951,7 @@ button{font:inherit}
   .masthead{padding:14px 0 14px}
   .masthead-bar{padding-bottom:8px}
   .masthead-title{font-size:26px;margin:10px 0 6px}
-  .masthead-lead{font-size:14px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .masthead-lead{font-size:14px;line-height:1.6}
   .kpi-strip{margin-top:14px}
   .kpi{padding:9px 12px}
   .kpi-value{font-size:16px;letter-spacing:-.035em;margin-top:2px;white-space:nowrap}
