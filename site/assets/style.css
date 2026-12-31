@@ -709,7 +709,7 @@ body.limit-tool .tool-head h1,body.limit-tool .section-head h2{word-break:keep-a
 .search-stats li{display:inline-flex;align-items:baseline;gap:6px;padding:8px 14px;border-radius:999px;
   background:var(--bg);border:0;margin:0;font-variant-numeric:tabular-nums}
 .search-stats span{font-size:12px;font-weight:650;color:var(--muted);white-space:nowrap}
-.search-stats b{font-size:13.5px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.search-stats b{font-size:13.5px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
 
 body.tool .search-section{padding-top:24px}
 .filter-card{background:var(--surface);border:1px solid rgba(229,232,235,.7);border-radius:var(--radius);
