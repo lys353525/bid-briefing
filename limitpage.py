@@ -703,37 +703,36 @@ def body_html(root: str = "../") -> str:
 LIMIT_CSS = r"""
 /* ==========================================================================
    복수예가·낙찰하한가 계산기 (builder.py 가 생성)
-   색은 전부 CSS 변수를 쓰므로 다크 모드에서도 그대로 대응된다.
+   DESIGN.md 토큰만 사용. 계산 로직·DOM id·data-* 속성은 그대로 둔다.
    ========================================================================== */
 .calc-panel[hidden],.a-panel[hidden],.eval-box[hidden],.preset-row[hidden]{display:none}
 /* 한글 제목이 단어 중간에서 줄바꿈되지 않게 */
 body.limit-tool .tool-head h1,body.limit-tool .section-head h2{word-break:keep-all}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
-.seg-btn{flex:1 1 auto;background:var(--surface-2);border:1px solid var(--line);border-radius:11px;
-  padding:10px 12px;font-size:13.5px;font-weight:750;color:var(--ink-2);cursor:pointer;
-  text-align:center;white-space:nowrap;transition:border-color .15s,background .15s,color .15s}
-.seg-btn:hover{border-color:#b9cdf2;color:var(--brand);background:#f8fbff}
+.seg-btn{flex:1 1 auto;min-height:42px;background:var(--surface);border:1px solid var(--line-strong);
+  padding:9px 12px;font-size:13.5px;font-weight:750;color:var(--ink-2);cursor:pointer;
+  text-align:center;white-space:nowrap;transition:border-color .12s,background .12s,color .12s}
+.seg-btn:hover{border-color:var(--brand);color:var(--brand)}
 .seg-btn.on{border-color:var(--brand);background:var(--brand);color:#fff}
-.seg-btn:focus-visible{outline:2px solid var(--brand-2);outline-offset:2px}
 .seg-sm .seg-btn{padding:8px 10px;font-size:12.5px}
 .btn-sim{margin-top:2px}
 .a-panel{margin-top:10px}
-.eval-box{margin-top:16px;background:var(--surface);border:1px solid var(--line);
-  border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow)}
+.eval-box{margin-top:16px;background:var(--surface);border:1px solid var(--line);padding:16px 18px}
 .eval-title{font-size:13px;font-weight:800;color:var(--ink);display:flex;flex-wrap:wrap;
   align-items:baseline;gap:8px}
 .eval-legend{font-size:11.5px;font-weight:600;color:var(--muted)}
-.eval-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(126px,1fr));gap:7px;margin-top:11px}
-.eval-item{display:flex;flex-direction:column;gap:1px;border:1px solid var(--line);border-radius:10px;
-  padding:7px 9px;background:var(--surface-2);font-variant-numeric:tabular-nums;min-width:0}
+.eval-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(126px,1fr));gap:1px;margin-top:11px;
+  background:var(--line);border:1px solid var(--line)}
+.eval-item{display:flex;flex-direction:column;gap:1px;border:0;padding:7px 9px;background:var(--surface);
+  font-variant-numeric:tabular-nums;min-width:0}
 .eval-no{font-size:10.5px;font-weight:700;color:var(--muted)}
 .eval-val{font-size:13px;font-weight:750;color:var(--ink);letter-spacing:-.01em;white-space:nowrap}
-.eval-item.picked{border-color:var(--brand);background:var(--brand-weak)}
+.eval-item.picked{background:var(--brand-weak);box-shadow:inset 0 0 0 1px var(--brand)}
 .eval-item.picked .eval-no{color:var(--brand)}
 .eval-item.picked .eval-val{color:var(--brand)}
 .eval-pick{font-style:normal;font-size:10px;font-weight:800;color:#fff;background:var(--brand);
-  border-radius:5px;padding:1px 5px;align-self:flex-start;margin-top:2px}
-.switch{display:inline-flex;align-items:center;gap:9px;font-size:14px;font-weight:750;
+  padding:1px 5px;align-self:flex-start;margin-top:2px}
+.switch{display:inline-flex;align-items:center;gap:9px;min-height:32px;font-size:14px;font-weight:750;
   color:var(--ink);cursor:pointer}
 .switch input{width:18px;height:18px;accent-color:var(--brand);margin:0}
 .table-actions{display:flex;gap:6px;flex-wrap:wrap;flex:0 0 auto}
@@ -744,12 +743,11 @@ body.limit-tool .tool-head h1,body.limit-tool .section-head h2{word-break:keep-a
 .preset.on .preset-top{color:var(--brand)}
 .preset.on .pv{color:var(--brand)}
 .preset-note{margin:0;font-size:13px;color:var(--ink-2);line-height:1.65;background:var(--brand-weak);
-  border-radius:11px;padding:11px 13px;flex:1 1 100%}
-.preset-note b{color:#123064}
+  border-left:3px solid var(--brand);padding:10px 13px;flex:1 1 100%;word-break:keep-all}
+.preset-note b{color:var(--brand)}
 .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,14px);z-index:120;
-  background:#111b2e;color:#fff;font-size:13.5px;padding:10px 18px;border-radius:999px;
-  opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;box-shadow:0 12px 30px -12px rgba(0,0,0,.6);
-  max-width:88vw;text-align:center}
+  background:var(--ink);color:#fff;font-size:13.5px;padding:10px 18px;
+  opacity:0;pointer-events:none;transition:opacity .15s,transform .15s;max-width:88vw;text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 #outFormula{word-break:keep-all}
 @media (max-width:860px){
@@ -760,12 +758,9 @@ body.limit-tool .tool-head h1,body.limit-tool .section-head h2{word-break:keep-a
   .eval-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .eval-box{padding:14px}
   .eval-val{font-size:13px}
-  .seg-btn{padding:9px 8px;font-size:12.5px}
-}
-@media (prefers-color-scheme:dark){
-  .seg-btn:hover{background:#1a2333}
-  .preset-note{background:#1a2540;color:#c9dcff}
-  .preset-note b{color:#fff}
+  .seg-btn{min-height:44px;padding:9px 8px;font-size:12.5px}
+  .switch{min-height:44px}
+  .table-actions .btn{min-height:44px}
 }
 """
 
