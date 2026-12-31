@@ -490,7 +490,7 @@ SEARCH_CSS = r"""
 .tool-lead{word-break:keep-all;overflow-wrap:break-word}
 .search-stats li{display:inline-flex;align-items:baseline;gap:6px;padding:8px 14px;border-radius:999px;
   background:var(--bg);border:0;margin:0;font-variant-numeric:tabular-nums}
-.search-stats span{font-size:12px;font-weight:650;color:var(--muted)}
+.search-stats span{font-size:12px;font-weight:650;color:var(--muted);white-space:nowrap}
 .search-stats b{font-size:13.5px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
 
 body.tool .search-section{padding-top:24px}
@@ -603,8 +603,8 @@ body.tool .search-section{padding-top:24px}
 @media (max-width:420px){
   .bid-figures{grid-template-columns:1fr}
   .filter-card{padding:14px 12px}
-  .search-stats li{flex:1 1 40%}
-  .search-stats li + li{border-left:0;padding-left:14px}
+  .search-stats li{flex:1 1 auto;max-width:100%}
+  .search-stats li + li{border-left:0;padding-left:12px}
 }
 @media print{
   .filter-card,.more-wrap,.result-head{display:none!important}

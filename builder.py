@@ -1798,10 +1798,10 @@ button{font:inherit}
 .site-nav a.on{color:var(--brand-ink);background:var(--brand-weak);font-weight:750}
 
 /* ---------- 1면 히어로 ---------- */
-.hero{padding:46px 0 6px}
+.hero{padding:36px 0 4px}
 .hero-kicker{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 13px;border-radius:999px;
   background:var(--brand-weak);color:var(--brand-ink);font-size:13px;font-weight:750;letter-spacing:-.01em}
-.hero-title{margin:16px 0 0;font-size:clamp(30px,4.4vw,52px);font-weight:800;letter-spacing:-.04em;line-height:1.18;word-break:keep-all}
+.hero-title{margin:14px 0 0;font-size:clamp(30px,4.2vw,48px);font-weight:800;letter-spacing:-.04em;line-height:1.18;word-break:keep-all}
 .hero-title .hl{color:var(--brand)}
 .hero-summary{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin-top:16px;
   color:var(--ink-2);font-size:16px;font-variant-numeric:tabular-nums;word-break:keep-all}
@@ -1814,7 +1814,7 @@ button{font:inherit}
 .sim-note b{font-weight:800}
 
 /* 검색창 */
-.search-box{display:flex;align-items:center;gap:8px;width:100%;max-width:760px;margin-top:22px;padding:8px 8px 8px 20px;
+.search-box{display:flex;align-items:center;gap:8px;width:100%;max-width:760px;margin-top:18px;padding:8px 8px 8px 20px;
   background:var(--surface);border-radius:22px;border:1.5px solid transparent;box-shadow:var(--shadow);
   transition:border-color .15s,box-shadow .15s}
 .search-box:focus-within{border-color:var(--brand);box-shadow:0 4px 18px rgba(49,130,246,.16)}
@@ -1826,7 +1826,7 @@ button{font:inherit}
 .search-btn{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border:0;border-radius:15px;
   background:var(--brand);color:#fff;font-size:16px;font-weight:750;cursor:pointer;white-space:nowrap;transition:background .15s}
 .search-btn:hover{background:var(--brand-hover)}
-.quick-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.quick-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .quick-chip{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 15px;border-radius:999px;
   background:var(--surface);border:1px solid var(--line);color:var(--ink-2);font-size:14px;font-weight:600;white-space:nowrap;
   transition:border-color .15s,background .15s,color .15s}
@@ -2189,6 +2189,7 @@ button{font:inherit}
   .hero{padding:24px 0 2px}
   .hero-title{font-size:30px;margin-top:12px;line-height:1.2}
   .hero-summary{margin-top:12px;font-size:14px;gap:2px 9px}
+  .hero-summary .sep{display:none}
   .hero-summary .hero-when{flex-basis:100%;font-size:12.5px}
   .search-box{margin-top:16px;padding:6px 6px 6px 15px;border-radius:18px;gap:6px}
   .search-input{height:48px;font-size:16px}
